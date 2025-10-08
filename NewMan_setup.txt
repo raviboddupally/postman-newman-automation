@@ -1,0 +1,60 @@
+Step-by-Step Setup for Newman
+
+
+Step 1: Install Node.js
+If not already installed, download and install Node.js from:  https://nodejs.org
+To verify installation, open Terminal / Command Prompt and run:
+node -v
+npm -v
+
+
+
+Step 2: Install Newman
+Run this command to install Newman globally:	npm install -g newman
+Check installation:		newman -v
+
+
+Step 3: Install Newman HTML Reporter
+Newman’s HTML reporter plugin generates clean HTML reports.
+Install globally:	npm install -g newman-reporter-htmlextra
+
+
+Step 4: Export Postman Collection & Environment
+Open Postman → Collections → “…” → Export
+Save the .json file, e.g.,
+Collection: MyCollection.json
+Environment: MyEnv.json
+
+
+Step 5: Run Collection with HTML Report
+Run your Postman collection using this command:
+newman run MyCollection.json \ -e MyEnv.json \ -r htmlextra \ --reporter-htmlextra-export Reports/ExecutionReport.html \ --reporter-htmlextra-title "Postman Test Execution Report"
+
+
+Explanation:
+
+newman run → Executes your Postman collection
+-e MyEnv.json → Uses the environment file
+-r htmlextra → Reporter type
+--reporter-htmlextra-export → Output file path
+--reporter-htmlextra-title → Custom report title
+
+
+Step 6: View the Report
+After execution, open the generated report:
+Reports/ExecutionReport.html
+
+
+
+Sample commands to run newman and create the reports in the local 
+cd "C:\NewMan"
+
+REM ===== Get date in YYYY-MM-DD format =====
+for /f "tokens=2-4 delims=/ " %%a in ('date /t') do (set mydate=%%c-%%a-%%b)
+
+REM ===== Run Newman with dynamic report file name =====
+newman run Library_collection.postman_collection.json ^
+  -e QA.postman_environment.json ^
+  -r htmlextra ^
+  --reporter-htmlextra-export "Reports\ExecutionReport_%mydate%_%BUILD_NUMBER%.html" ^
+  --reporter-htmlextra-title "Postman Test Execution Report - %mydate%"

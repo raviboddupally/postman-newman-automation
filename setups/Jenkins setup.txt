@@ -1,0 +1,40 @@
+Jenkins Setup – Step-by-Step (Windows)
+
+1. Pre-Requisites:
+Ensure Java JDK 17 or 21 is installed and configured.
+java -version
+
+Set environment variable:
+JAVA_HOME → path to JDK
+Add %JAVA_HOME%\bin to PATH
+
+2. Download Jenkins
+Go to: https://www.jenkins.io/download/
+Choose Windows (.msi) package.
+
+Run the installer:
+It will automatically install Jenkins as a Windows service.
+Default port: 8080
+
+
+3. Initial Setup
+
+After installation, Jenkins will open in the browser:
+http://localhost:8080
+
+It will ask for an initial admin password.
+Find it at:	C:\Program Files\Jenkins\secrets\initialAdminPassword
+
+Open in Notepad and paste it into Jenkins setup.
+
+Choose:
+Install suggested plugins (recommended)
+Create your Admin user:
+Username, Password, Email
+
+
+To start Jenkins locally- net start jenkins
+To Stop Jenkins locally - net stop jenkins
+Jenkins credetials 
+username - Ravi_jenkins
+Password - 8586@Ravi
